@@ -907,7 +907,7 @@ if(map){
  new G({set:'lo',minNativeZoom:12,maxNativeZoom:13,zIndex:1,keepBuffer:1}).addTo(map);
  new G({set:'mid',minNativeZoom:14,maxNativeZoom:16,minZoom:12.5,zIndex:2,keepBuffer:1}).addTo(map);
  new G({set:'hi',minNativeZoom:17,maxNativeZoom:17,minZoom:15.75,zIndex:3,keepBuffer:1}).addTo(map);
- map.setMaxBounds(L.latLngBounds(TB).pad(.5));
+ map.setMaxBounds(L.latLngBounds(TB).pad(.25));
  const upd=()=>{$('.app').classList.toggle('nonames',map.getZoom()<15.5)};
  map.on('zoomend',upd);
  map.setView([31.2345,121.4880],innerWidth<820?14:15);upd();
