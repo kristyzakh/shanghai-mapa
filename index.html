@@ -839,7 +839,7 @@ const places=[
  {id:'perla',cat:'vistas',x:936,y:660,name:'Torre de la Perla Oriental',
   what:'La torre rosa con esferas, símbolo de Pudong, frente al Bund.',
   how:'Metro: estación Lujiazui (líneas 2 y 14), o en taxi.',
-  friends:[{who:'Alexa',tip:'Bájense en Lujiazui o vengan en taxi, saquen fotos debajo de la Perla y después caminen hasta la Shanghai Tower.'}]},
+  friends:[{who:'Alexa',tip:'Bájense en Lujiazui o vengan en taxi, saquen fotos debajo de la Perla y después caminen hasta la Shanghai Tower.'},{who:'Kristina',tip:'Se puede subir al mirador. Y en una de las esferas hay un restaurante giratorio, así que mientras comen ven Shanghái en 360°.',extra:'Es el Sky Revolving Restaurant, a 267 metros de altura.'}]},
  {id:'tower',cat:'vistas',x:1098,y:660,name:'Shanghai Tower (mirador)',
   what:'El edificio más alto de China, con un mirador en el piso 118.',
   when:'De 8:30 a 22:00 (aprox.).',
@@ -853,7 +853,7 @@ const places=[
 ];
 const routes=[
  {id:'d1',n:'Día 1 · Puxi',by:'Anna',intro:'Del Templo Jing\'an al Bund por la línea 2 del metro: The Louis, la calle peatonal Nanjing Este y la Plaza del Pueblo en el camino, y a comer en Lost Heaven, cerca del río.',ids:['jingan','louis','nanjing','plaza','bund','lost']},
- {id:'d2',n:'Día 2 · Pudong',by:'Alexa',intro:'El otro lado del río: la Perla, la Shanghai Tower al atardecer y comida en Super Brand Mall.',ids:['perla','tower','sbm']},
+ {id:'d2',n:'Día 2 · Pudong',by:'Alexa',intro:'El otro lado del río: la Perla, la Shanghai Tower al atardecer y comida en Super Brand Mall. Consejo de Kristina: en la Perla se puede subir al mirador, y en una de las esferas hay un restaurante giratorio, así que mientras comen ven Shanghái en 360°.',ids:['perla','tower','sbm']},
  {id:'d3',n:'Día 3',by:'Alexa',intro:'La cena-espectáculo Shiyan al mediodía, después el Jardín Yuyuan (última entrada a las 16:00, cerrado los lunes) y a la noche cena o tragos con vista en POP o KEV, sobre el Bund.',ids:['shiyan','yuyuan','pop','kev']}
 ];
 
@@ -884,7 +884,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const cat=id=>cats.find(c=>c.id===id);
 const icon=(c,fill='#fff')=>`<svg viewBox="0 0 24 24" fill="${fill}" aria-hidden="true">${c.i.replace('CC',c.c)}</svg>`;
 const byId=id=>places.find(q=>q.id===id);
-const who={Alexa:'#e8453c',Anna:'#1a73e8',Lily:'#0f9d58'};
+const who={Alexa:'#e8453c',Anna:'#1a73e8',Lily:'#0f9d58',Kristina:'#9334e6'};
 const zones=[
  {id:'z1',n:"Templo Jing'an",st:"Estación Jing'an Temple (líneas 2 y 7)",a:[31.2251,121.4430],b:[31.2251,121.4430],r:600,col:'#0097a7',near:['jingan'],anna:true,what:"Zona elegante alrededor del templo, con centros comerciales y el parque Jing'an. Desde acá empieza el paseo de Anna."},
  {id:'z2',n:'Nanjing Oeste',st:'Estación West Nanjing Road (líneas 2, 12 y 13)',a:[31.2294,121.4553],b:[31.2294,121.4553],r:600,col:'#d81b60',near:['louis'],anna:true,what:'Calle de tiendas y cafés, a una estación del templo Jing\'an. Acá está The Louis, el barco de Louis Vuitton.'},
