@@ -898,7 +898,7 @@ let filter='all',route=null,cur=null,q='',showInfo=false;
 const panel=$('#panel');
 
 /* ---- map ---- */
-const map=window.L?L.map('map',{zoomControl:false,attributionControl:false,minZoom:12,maxZoom:18,zoomSnap:.5,bounceAtZoomLimits:false,inertiaMaxSpeed:1200,inertiaDeceleration:4000}):null;
+const map=window.L?L.map('map',{zoomControl:false,attributionControl:false,minZoom:12.5,maxZoom:18,zoomSnap:.5,bounceAtZoomLimits:false,inertiaMaxSpeed:1200,inertiaDeceleration:4000}):null;
 if(map){
  L.control.zoom({position:'bottomleft'}).addTo(map);
  L.control.attribution({prefix:false,position:'bottomleft'}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors').addTo(map);
@@ -907,7 +907,7 @@ if(map){
  new G({set:'lo',minNativeZoom:12,maxNativeZoom:13,zIndex:1,keepBuffer:1}).addTo(map);
  new G({set:'mid',minNativeZoom:14,maxNativeZoom:16,minZoom:12.5,zIndex:2,keepBuffer:1}).addTo(map);
  new G({set:'hi',minNativeZoom:17,maxNativeZoom:17,minZoom:15.75,zIndex:3,keepBuffer:1}).addTo(map);
- map.setMaxBounds(L.latLngBounds([[31.10,121.25],[31.42,121.70]]));
+ map.setMaxBounds(L.latLngBounds(TB).pad(.5));
  const upd=()=>{$('.app').classList.toggle('nonames',map.getZoom()<15.5)};
  map.on('zoomend',upd);
  map.setView([31.2345,121.4880],innerWidth<820?14:15);upd();
