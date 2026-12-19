@@ -1031,7 +1031,7 @@ function drawPins(){
 function chips(){
  $('#chips').innerHTML=`<button id="zc" aria-pressed="${showZones}"><svg viewBox="0 0 24 24" fill="${zoneCol}" aria-hidden="true"><path d="M7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9a4 4 0 0 0-4-4z"/></svg>Dónde alojarse</button>`+cats.map(c=>`<button data-c="${c.id}" aria-pressed="${!route&&filter===c.id}">${icon(c,c.c)}${esc(c.n)}</button>`).join('');
  $('#zc').onclick=()=>{showZones=!showZones;$('.app').classList.toggle('nozones',!showZones);chips();if(showZones)zonesList()};
- $('#chips').querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{filter=filter===b.dataset.c?'all':b.dataset.c;route=null;cur=null;chips();list();drawPins()});
+ $('#chips').querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{filter=filter===b.dataset.c?'all':b.dataset.c;route=null;cur=null;chips();list();drawPins();if(filter!=='all'){const ll=places.filter(visible).map(p=>p.ll);if(ll.length)requestAnimationFrame(()=>fitTo(ll,{maxZoom:16}))}});
 }
 const qi=$('#q');
 qi.oninput=()=>{q=qi.value.trim().toLowerCase();cur=null;list();drawPins()};
